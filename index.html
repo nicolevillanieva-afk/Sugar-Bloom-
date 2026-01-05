@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sugar & Bloom | Luxury Menu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&family=Sacramento&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --soft-pink: #fce4ec;
+            --rose-gold: #d4a373;
+            --cream: #fff9f5;
+            --text-gray: #5f6368;
+            --dark-pink: #880e4f;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--cream);
+            color: var(--text-gray);
+            padding-bottom: 50px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(to bottom, var(--soft-pink), var(--cream));
+        }
+
+        header h1 {
+            font-family: 'Sacramento', cursive;
+            font-size: 4.5rem;
+            color: var(--dark-pink);
+            margin-bottom: 5px;
+        }
+
+        /* --- CATEGORY FILTER TABS --- */
+        .tabs-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 50px;
+            background: white;
+            color: var(--rose-gold);
+            font-weight: 700;
+            font-size: 0.75rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            border: 1px solid var(--rose-gold);
+        }
+
+        .tab-btn.active {
+            background: var(--rose-gold);
+            color: white;
+        }
+
+        /* --- PRODUCT GRID --- */
+        .menu-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            padding: 0 20px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 25px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.02);
+            transition: 0.4s;
+            display: block; /* Show by default */
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(212, 163, 115, 0.2);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 15px;
+        }
+
+        .product-card h3 {
+            font-size: 1.3rem;
+            color: #444;
+            margin-bottom: 5px;
+        }
+
+        .price {
+            color: var(--rose-gold);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .order-btn {
+            background: var(--soft-pink);
+            color: var(--dark-pink);
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .order-btn:hover {
+            background: var(--dark-pink);
+            color: white;
+        }
+
+        /* HIDDEN CLASS FOR FILTER */
+        .hidden { display: none; }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 3.5rem; }
+            .menu-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Sugar & Bloom</h1>
+        <p>Bespoke Cakes & Sweet Treats</p>
+    </header>
+
+    <div class="tabs-container">
+        <button class="tab-btn active" onclick="filterMenu('all')">ALL</button>
+        <button class="tab-btn" onclick="filterMenu('cake')">CAKES</button>
+        <button class="tab-btn" onclick="filterMenu('cupcake')">CUPCAKES</button>
+        <button class="tab-btn" onclick="filterMenu('pastry')">PASTRIES</button>
+    </div>
+
+    <div class="menu-grid" id="menu-grid">
+        
+        <div class="product-card cake">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=600" alt="Vintage Rose">
+            <h3>Vintage Rose Cake</h3>
+            <span class="price">₱1,200</span>
+            <button class="order-btn">ORDER VIA WHATSAPP</button>
+        </div>
+        <div class="product-card cake">
+            <img src="https://i.ibb.co/yBSSfK40/5533097a4cd95ada8e8d29887ba15e33.jpg" alt="5533097a4cd95ada8e8d29887ba15e33" border="0"></a>
+            <h3>Minimalist Bento</h3>
+            <span class="price">₱450</span>
+            <button class="order-btn">ORDER VIA WHATSAPP</button>
+        </div>
+        <div class="product-card cake">
+            <img src="https://images.unsplash.com/photo-1627834377411-8da5f4f09de8?q=80&w=600" alt="Chocolate Dream">
+            <h3>Chocolate Dream</h3>
+            <span class="price">₱850</span>
+            <button class="order-btn">ORDER VIA WHATSAPP</button>
+        </div>
+
+        <div class="product-card cupcake">
+            <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?q=80&w=600" alt="Floral Cupcakes">
+            <h3>Floral Garden Box</h3>
+            <span class="price">₱650 / 6pcs</span>
+            <button class="order-btn">ORDER VIA WHATSAPP</button>
+        </div>
+        <div class="product-card cupcake">
+            <img src="https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?q=80&w=600" alt="Velvet">
+            <h3>Red Velvet Swirl</h3>
+            <span class="price">₱550 / 6pcs</span>
+            <button class="order-btn">ORDER VIA WHATSAPP</button>
+        </div>
+        <div class="product-card cupcake">
+            <img src="https://images.unsplash.com/photo-1519869325930-281384150729?q=80&w=600" alt="Matcha">
+            <h3>Matcha Bliss</h3>
+            <span class="price">₱700 / 6pcs</span>
+            <button class="order-btn">ORDER VIA WHATSAPP</button>
+        </div>
+
+        <div class="product-card pastry">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=600" alt="Croissant">
+            <h3>Butter Croissant</h3>
+            <span class="price">₱120</span>
+            <button class="order-btn">ORDER VIA WHATSAPP</button>
+        </div>
+        <div class="product-card pastry">
+            <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?q=80&w=600" alt="Cookies">
+            <h3>NYC Style Cookies</h3>
+            <span class="price">₱400 / box</span>
+            <button class="order-btn">ORDER VIA WHATSAPP</button>
+        </div>
+        <div class="product-card pastry">
+            <a href="https://ibb.co/vCmJ0QRj"><img src="https://i.ibb.co/TDRH9bdg/french-macarons-1200t.jpg" alt="french-macarons-1200t" border="0"></a>
+            <h3>Parisian Macarons</h3>
+            <span class="price">₱500 / 12pcs</span>
+            <button class="order-btn">ORDER VIA WHATSAPP</button>
+        </div>
+
+    </div>
+
+    <script>
+        function filterMenu(category) {
+            // Update active tab button
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Filter items
+            const items = document.querySelectorAll('.product-card');
+            items.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
